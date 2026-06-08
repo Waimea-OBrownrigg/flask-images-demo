@@ -1,0 +1,40 @@
+{#=====================================================
+  Creature List page
+=====================================================#}
+
+{% extends 'pages/_base.jinja' %}
+
+
+{% block content %}
+
+    <h2>Add Creature</h2>
+
+    <section id="form">
+        <form method="post" action="/creature/new" enctype="multipart/form-data">
+
+            <label>
+                Species
+                <input name="species" type="text" required>
+            </label>
+
+            <label>
+                Name
+                <input name="name" type="text" required>
+            </label>
+
+            <label>
+                Image
+                <input
+                    name="image"
+                    type="file"
+                    accept="image/png, image/jpeg, image/gif, image/webp"
+                    required
+                >
+            </label>
+
+            <button>Add Creature</button>
+        </form>
+    </section>
+
+{% endblock %}
+
