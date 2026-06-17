@@ -10,8 +10,10 @@ import os
 from io import BytesIO
 import html
 import uuid
-from werkzeug import secure_filename
+from werkzeug.utils import secure_filename
 from app.helpers import *
+
+UPLOAD_FOLDER = os.path.join('app', 'static', 'uploads')
 
 
 # Create the app
@@ -84,11 +86,11 @@ def add_creature():
 
     # Add the form data and the upload filename to the DB
     with connect_db() as db:
-        sql = "INSERT INTO clubs (species, name, image_filename) VALUES (?, ?)"
+        sql = "INSERT INTO creatures (species, name, image_file ) VALUES (?, ?, ?)"
         params = (species, name, unique_filename)
         db.execute(sql, params)
 
-        flash(f"Club '{name}' added", "success")
+        flash(f"Creature '{name}' added", "success")
         return redirect("/")
 
 

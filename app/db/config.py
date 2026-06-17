@@ -29,9 +29,6 @@ class CreatureTable:
     """
 
     SEED_DATA = """
-        INSERT INTO creatures (species, name, image_file)
-        VALUES
-            ("Dragon",  "Pippa", "pippa.png")
     """
 
 # Add more table classes here...
